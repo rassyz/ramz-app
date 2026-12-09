@@ -53,10 +53,6 @@
             </div>
         </form>
 
-        <p class="text-center text-[12.5px] text-zinc-500 dark:text-zinc-400">
-            Tidak ada pendaftaran publik — akun nasabah dibuat oleh Admin saat LC terbit.
-        </p>
-
         {{-- @chisel-registration --}}
         {{-- <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
             <span>{{ __('Don\'t have an account?') }}</span>
