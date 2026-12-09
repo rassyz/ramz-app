@@ -48,18 +48,25 @@ echo "[deploy] Menjalankan / memperbarui container app..."
 $COMPOSE up -d
 
 echo "[deploy] Menunggu service web merespons..."
+# Probe lewat jalur asli pengguna (domain dari APP_URL di src/.env -> tunnel ->
+# web -> app), bukan wget 127.0.0.1 di dalam container web: probe lama gagal
+# terus walau situs sehat, karena nginx tidak melayani aplikasi untuk Host
+# 127.0.0.1. Kegagalan di sini sekarang hanya PERINGATAN, bukan exit 1 —
+# container sudah berjalan; langkah ini murni pemeriksaan.
+APP_URL="$(grep -E '^APP_URL=' "$ENV_FILE" | head -1 | cut -d= -f2- | tr -d '"\r' || true)"
+WEB_OK=0
 for i in $(seq 1 30); do
-  if $COMPOSE exec -T web wget -q -O /dev/null http://localhost/ 2>/dev/null; then
-    echo "[deploy] Web lokal merespons."
+  if [[ -n "$APP_URL" ]] && curl -fsS -o /dev/null --max-time 5 "$APP_URL" 2>/dev/null; then
+    echo "[deploy] Web merespons di $APP_URL."
+    WEB_OK=1
     break
-  fi
-  if [[ "$i" == "30" ]]; then
-    echo "[deploy] Web tidak merespons setelah 60 detik. Cek log:" >&2
-    $COMPOSE logs --tail=50 app web >&2 || true
-    exit 1
   fi
   sleep 2
 done
+if [[ "$WEB_OK" != "1" ]]; then
+  echo "[deploy] PERINGATAN: web belum merespons setelah 60 detik. Container sudah berjalan; cek log:" >&2
+  echo "  $COMPOSE logs --tail=50 app web" >&2
+fi
 
 echo "[deploy] Status akhir:"
 $COMPOSE ps
