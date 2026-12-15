@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Fase 4: tabel verifikasi_dokumens (entitas VerifikasiDokumen pada
-     * dokumen patokan, KF-07) dan kolom diubah_oleh pada pembayarans
-     * untuk akuntabilitas perubahan status pembayaran oleh operator.
+     * Keputusan verifikasi Operator atas dokumen pengajuan (KF-07):
+     * terverifikasi atau perlu perbaikan, beserta catatannya dan
+     * hasil pemeriksaan checker yang menjadi acuannya saat itu.
      */
     public function up(): void
     {
@@ -23,18 +23,10 @@ return new class extends Migration
             $table->text('catatan')->nullable();
             $table->timestamps();
         });
-
-        Schema::table('pembayarans', function (Blueprint $table) {
-            $table->foreignId('diubah_oleh')->nullable()->after('status')->constrained('users')->nullOnDelete();
-        });
     }
 
     public function down(): void
     {
-        Schema::table('pembayarans', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('diubah_oleh');
-        });
-
         Schema::dropIfExists('verifikasi_dokumens');
     }
 };
