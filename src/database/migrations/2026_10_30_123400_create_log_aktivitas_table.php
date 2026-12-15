@@ -7,11 +7,11 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Fase 7: log aktivitas (KF-14; entitas LogAktivitas pada dokumen
-     * patokan). Baris log tidak pernah diubah — hanya created_at.
-     * Di sinilah pula riwayat lengkap perubahan status pembayaran
-     * dicatat (konteks berisi status dari dan ke), melengkapi kolom
-     * diubah_oleh pada pembayarans sejak Fase 4.
+     * Log aktivitas (KF-14): catatan append-only setiap kejadian
+     * penting aplikasi — barisnya tidak pernah diubah, karena itu
+     * hanya ada created_at. Kolom konteks menyimpan rincian kejadian
+     * dalam bentuk JSON, misalnya status dari dan ke pada perubahan
+     * status pembayaran.
      */
     public function up(): void
     {

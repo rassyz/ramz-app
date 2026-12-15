@@ -8,10 +8,9 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Fase 5: preferensi personalisasi dashboard per pengguna
-     * (KF-10; entitas PreferensiDashboard pada dokumen patokan).
-     * Satu record untuk setiap pengguna yang pernah menyimpan
-     * preferensi; tanpa record berarti memakai nilai bawaan.
+     * Preferensi personalisasi dashboard per pengguna (KF-10): satu
+     * record untuk setiap pengguna yang pernah menyimpan preferensi;
+     * tanpa record berarti memakai nilai bawaan.
      */
     public function up(): void
     {

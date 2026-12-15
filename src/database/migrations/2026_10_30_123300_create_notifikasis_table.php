@@ -9,17 +9,13 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Fase 6: notifikasi WhatsApp & email (KF-11).
-     * - users.nomor_hp: tujuan pengiriman WhatsApp.
-     * - notifikasis: satu record per penerima per kanal per kejadian,
-     *   dengan siklus status pengiriman dan hitungan percobaan (KF-12).
+     * Notifikasi WhatsApp dan email (KF-11): satu record per
+     * penerima per kanal per kejadian, dengan siklus status
+     * pengiriman, hitungan percobaan kirim ulang (KF-12), dan
+     * penanda sudah dibaca untuk kotak masuk dalam aplikasi.
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('nomor_hp', 20)->nullable()->after('email');
-        });
-
         Schema::create('notifikasis', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
@@ -40,9 +36,5 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('notifikasis');
-
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('nomor_hp');
-        });
     }
 };
