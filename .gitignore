@@ -35,3 +35,7 @@ db/data/*
 !src/public/build/
 !src/public/build/**
 prod/
+
+# Dump skema verifikasi lokal
+skema-*.sql
+*.norm.sql
