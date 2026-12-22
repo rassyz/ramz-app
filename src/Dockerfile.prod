@@ -16,7 +16,7 @@
 # ---------------------------------------------------------------------------
 # Stage 1: builder — pasang extension PHP + composer install --no-dev
 # ---------------------------------------------------------------------------
-FROM php:8.4.27-fpm AS builder
+FROM php:8.4.29-fpm AS builder
 
 ENV COMPOSER_MEMORY_LIMIT=-1 \
     TZ=Asia/Jakarta
@@ -68,7 +68,7 @@ RUN mkdir -p /var/www/html/storage/app/public \
 # ---------------------------------------------------------------------------
 # Stage 3: runtime — hanya PHP-FPM + extension terkompilasi + kode jadi
 # ---------------------------------------------------------------------------
-FROM php:8.4.27-fpm AS runtime
+FROM php:8.4.29-fpm AS runtime
 
 ENV TZ=Asia/Jakarta
 
