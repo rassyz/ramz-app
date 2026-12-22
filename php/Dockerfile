@@ -1,4 +1,4 @@
-FROM php:8.4.27-fpm
+FROM php:8.4.29-fpm
 
 # Environment variables
 ENV PS1="\u@\h:\w\$ " \
